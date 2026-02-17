@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Priority Classifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Complaint Priority Classifier</h1>
+
+        <textarea id="complaint" placeholder="Enter complaint here..."></textarea>
+
+        <button onclick="classify()">Classify</button>
+
+        <div id="result"></div>
+    </div>
+
+<script>
+async function classify() {
+    const text = document.getElementById("complaint").value;
+
+    const response = await fetch("/classify", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text })
+    });
+
+    const data = await response.json();
+    const resultDiv = document.getElementById("result");
+
+    resultDiv.innerHTML = "Priority: " + data.priority;
+    resultDiv.className = data.priority;
+}
+</script>
+
+</body>
+</html>
